@@ -1,0 +1,33 @@
+<div class="mb-3">
+  <input type="text" class="form-control" placeholder="Search shoes..."
+         [(ngModel)]="searchText">
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Shoe</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of filteredProducts; let i = index">
+      <td>{{ product.id }}</td>
+      <td>{{ product.name }}</td>
+      <td>₱{{ product.price }}</td>
+      <td>{{ product.stock }}</td>
+      <td>
+        <button class="btn btn-sm btn-primary"
+                [disabled]="product.stock === 0"
+                (click)="addToCart(product)">
+          Add to Cart
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<a routerLink="/cart" class="btn btn-success mt-3">🛒 Go to Cart</a>
